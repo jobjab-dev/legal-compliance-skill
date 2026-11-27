@@ -14,10 +14,9 @@ Enforce privacy-by-design controls for **GDPR (EU/UK)**, **CCPA/CPRA & US State 
    - Block GA4 (`gtag`), Meta Pixel (`fbq`), TikTok Pixel, PostHog, Mixpanel, Hotjar, Amplitude, and Sentry Session Replay until explicit opt-in.
    - Automatically honor Global Privacy Control / Universal Opt-Out signals (`navigator.globalPrivacyControl === true` and `Sec-GPC: 1` header) as an opt-out of sale/sharing/targeted advertising.
    - Only strictly necessary cookies may load before consent; set `Secure`, `HttpOnly` (when server-only), and `SameSite=Lax|Strict`.
-2. **Granular Cookie Consent (Equal Weight)**:
-   - Layer 1 banner MUST show **Accept All** and **Reject All** with equal button weight, size, contrast, and single-click accessibility.
-   - Default all optional category toggles (`analytics`, `marketing`, `preferences`) to `OFF` (`false`).
-   - Provide a persistent footer/settings control to withdraw consent and purge optional cookies immediately.
+2. **Granular & Unbundled Consent (Cookies + Signup Clickwrap)**:
+   - Layer 1 cookie banner MUST show **Accept All** and **Reject All** with equal button weight, size, contrast, and single-click accessibility, with optional toggles (`analytics`, `marketing`, `preferences`) defaulted to `OFF` (`false`) and a persistent withdrawal control.
+   - Require an **unchecked-by-default** signup checkbox for Terms of Service & Privacy Policy (`terms_version`, `privacy_version`, UTC timestamp persisted server-side). Never bundle marketing or AI-training consent with Terms acceptance; keep optional consents separate and unchecked.
 3. **Full Account & Data Deletion Flow**:
    - Provide self-service **in-app account deletion** (Apple Guideline 5.1.1(v)) AND a **public web deletion URL** (Google Play requirement).
    - Cascade deletion across DB (`ON DELETE CASCADE`), Auth provider, object storage, caches, and third-party processors (e.g., Stripe, Adyen); use `ON DELETE SET NULL` on anonymized tax/accounting rows.
@@ -25,18 +24,19 @@ Enforce privacy-by-design controls for **GDPR (EU/UK)**, **CCPA/CPRA & US State 
 4. **Verifiable Consent Logging**:
    - Store consent grants, updates, and withdrawals in an append-only table (`consent_id`, `user_id`/`anonymous_id`, UTC `recorded_at`, `policy_version`, `categories`, `method`, `gpc_signal`, and keyed-HMAC IP hash—never raw IP).
    - Support DSAR JSON export (excluding password hashes/internal secrets) within statutory SLAs (15 days LGPD, 30 days / 1 month GDPR & APAC, 45 days CCPA/CPRA).
-5. **PII Data Minimization & Safe Logging**:
+5. **PII Data Minimization, Purpose Limitation & Safe Logging**:
    - Collect minimum fields; flag unencrypted sensitive data (government-issued IDs, health, biometrics, religion/ethnicity, financial credentials, precise geolocation).
+   - **Purpose Limitation**: Never repurpose user data for marketing blasts, CRM/ad-audience uploads, or AI model training without checking a separate, explicit, server-persisted consent flag.
    - Redact emails, Bearer tokens, API keys, PANs, SSNs/tax IDs, and national ID numbers in `pino`/`winston`/`console`/Sentry logs.
    - Require neutral age-gating / Verifiable Parental Consent where minors below regional digital consent thresholds (`<13` COPPA, `13–16` GDPR/US states) can access the app.
 
 ## 4-Step Audit Workflow
 
-1. **Scan**: Check `package.json`/`.env.example`, HTML/layout templates, analytics/cookie code, auth/deletion routes & SQL constraints, logger/Sentry setup, mobile manifests (`Info.plist`, `PrivacyInfo.xcprivacy`, `AndroidManifest.xml`), and `/privacy`, `/terms`, `/cookies`, `/delete-account`.
+1. **Scan**: Check `package.json`/`.env.example`, HTML/layout templates, analytics/cookie code, signup/onboarding forms & secondary-use pipelines (CRM, marketing emails, AI training), auth/deletion routes & SQL constraints, logger/Sentry setup, mobile manifests (`Info.plist`, `PrivacyInfo.xcprivacy`, `AndroidManifest.xml`), and `/privacy`, `/terms`, `/cookies`, `/delete-account`.
 2. **Flag**: Cite exact `file:line`, violated guardrail, applicable regulation(s), and observed evidence.
 3. **Prioritize**:
-   - `HIGH`: Pre-consent tracking, missing in-app/web deletion, missing Apple token revocation, PII/government IDs in logs, missing ATT/`PrivacyInfo.xcprivacy`, minor data without VPC.
-   - `MEDIUM`: Dark-pattern consent UI, missing consent ledger, missing GPC handling, missing DSAR export, incomplete sub-processor disclosures.
+   - `HIGH`: Pre-consent tracking, bundled/pre-checked marketing or AI-training consent, unauthorized secondary data use without opt-in, missing in-app/web deletion, missing Apple token revocation, PII/government IDs in logs, missing ATT/`PrivacyInfo.xcprivacy`, minor data without VPC.
+   - `MEDIUM`: Dark-pattern consent UI, missing versioned Terms clickwrap record, missing consent ledger, missing GPC handling, missing DSAR export, incomplete sub-processor disclosures.
    - `LOW`: Missing cookie flags, missing retention TTL jobs, stale policy dates.
 4. **Patch**: Fix `HIGH` blockers first using default-denied gates, equal-weight banners, cascade deletion, and structured log redaction, then re-verify.
 

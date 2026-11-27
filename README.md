@@ -29,10 +29,10 @@ A universal, production-ready AI Agent Skill and cross-IDE rule pack ([`jobjab-d
 Every installed adapter enforces 5 non-negotiable engineering guardrails:
 
 1. **Zero Pre-Consent Tracking** — Blocks GA4, Meta Pixel, TikTok Pixel, PostHog, Mixpanel, Hotjar, and Sentry Replay until explicit opt-in, while honoring `Sec-GPC: 1` / `navigator.globalPrivacyControl`.
-2. **Granular Cookie Consent** — Equal visual prominence for **Accept All** and **Reject All** on Layer 1, optional toggles defaulted `OFF`, and persistent withdrawal.
+2. **Granular & Unbundled Consent (Cookies + Signup Clickwrap)** — Equal visual prominence for **Accept All** and **Reject All** on Layer 1, optional toggles defaulted `OFF`, persistent withdrawal, plus unchecked-by-default signup clickwrap recording `terms_version`/`privacy_version` separately from optional marketing/AI-training checkboxes.
 3. **Full Account & Data Deletion** — Self-service in-app + web deletion cascading across DB (`ON DELETE CASCADE`), Auth, object storage, and third-party processors (Stripe, Adyen, Apple OAuth revocation), while decoupling anonymized tax invoices (`ON DELETE SET NULL`).
 4. **Verifiable Consent Logging** — Append-only server ledger with UTC timestamps, policy version, categories, method, GPC status, and keyed-HMAC IP hashing.
-5. **PII Data Minimization & Safe Logging** — Automated redaction of emails, API keys, tokens, payment cards, SSNs/tax IDs, and government-issued IDs from logs and error trackers.
+5. **PII Data Minimization, Purpose Limitation & Safe Logging** — Blocks unauthorized secondary data use (marketing blasts, ad audiences, AI model training without explicit opt-in) and redacts emails, API keys, tokens, payment cards, SSNs/tax IDs, and government-issued IDs from logs and error trackers.
 
 **Audit Workflow:** `1. Scan` -> `2. Flag (file:line + regulation)` -> `3. Prioritize (HIGH / MEDIUM / LOW)` -> `4. Patch`
 

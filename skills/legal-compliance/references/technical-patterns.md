@@ -374,6 +374,140 @@ export function CookieConsentBanner() {
 
 ---
 
+## 2B. Signup Clickwrap, Unbundled Consent & Purpose-Limitation Guard
+
+### DON'T: Bundled or Pre-Checked Consent
+```tsx
+// VIOLATION: Pre-checked marketing box & bundles Terms with Marketing/AI training
+<input type="checkbox" defaultChecked />
+<span>By signing up you agree to Terms, Privacy Policy, marketing emails, and AI training.</span>
+```
+
+### DO: Separate Unchecked Clickwrap + Server-Side Versioned Recording
+```tsx
+// src/components/SignupConsentFields.tsx
+import React from 'react';
+
+interface SignupConsentFieldsProps {
+  acceptedTerms: boolean;
+  onAcceptedTermsChange: (checked: boolean) => void;
+  marketingOptIn: boolean;
+  onMarketingOptInChange: (checked: boolean) => void;
+}
+
+export function SignupConsentFields({
+  acceptedTerms,
+  onAcceptedTermsChange,
+  marketingOptIn,
+  onMarketingOptInChange,
+}: SignupConsentFieldsProps) {
+  return (
+    <div className="space-y-3 text-sm text-slate-700">
+      {/* Required clickwrap: protects developer & establishes informed user agreement */}
+      <label className="flex items-start gap-2">
+        <input
+          type="checkbox"
+          required
+          checked={acceptedTerms}
+          onChange={(e) => onAcceptedTermsChange(e.target.checked)}
+          className="mt-1"
+        />
+        <span>
+          I agree to the{' '}
+          <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline">
+            Terms of Service
+          </a>{' '}
+          and acknowledge the{' '}
+          <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline">
+            Privacy Policy
+          </a>
+          . <span className="text-red-600">*</span>
+        </span>
+      </label>
+
+      {/* Strictly unbundled optional consent: NEVER required for registration */}
+      <label className="flex items-start gap-2">
+        <input
+          type="checkbox"
+          checked={marketingOptIn}
+          onChange={(e) => onMarketingOptInChange(e.target.checked)}
+          className="mt-1"
+        />
+        <span>
+          (Optional) Send me product updates and promotional offers. You can withdraw consent at
+          any time in Account Settings.
+        </span>
+      </label>
+    </div>
+  );
+}
+```
+
+### Server-Side Signup Validation & Purpose-Limitation Guard (TypeScript)
+```ts
+// src/api/auth/signup-consent.ts
+import type { Request, Response } from 'express';
+
+const CURRENT_TERMS_VERSION = '2026-01';
+const CURRENT_PRIVACY_VERSION = '2026-01';
+
+export async function recordSignupConsent(req: Request, res: Response, userId: string) {
+  const { acceptedTerms, marketingOptIn } = req.body ?? {};
+  if (acceptedTerms !== true) {
+    return res.status(400).json({ error: 'Terms of Service acceptance is required' });
+  }
+
+  // Persist versioned legal agreement proof on user record
+  await db.query(
+    `UPDATE users
+       SET terms_version = $1,
+           privacy_version = $2,
+           terms_accepted_at = NOW()
+     WHERE id = $3`,
+    [CURRENT_TERMS_VERSION, CURRENT_PRIVACY_VERSION, userId]
+  );
+
+  // Persist optional secondary-purpose consent in append-only ledger
+  await db.query(
+    `INSERT INTO consent_records
+      (user_id, anonymous_id, policy_version, categories, method, gpc_signal, ip_hmac, user_agent)
+     VALUES ($1, $2, $3, $4::jsonb, 'signup_form', $5, $6, $7)`,
+    [
+      userId,
+      userId,
+      CURRENT_PRIVACY_VERSION,
+      JSON.stringify({
+        necessary: true,
+        marketing_email: Boolean(marketingOptIn),
+        ai_training: false,
+      }),
+      req.headers['sec-gpc'] === '1',
+      hashClientIp(req.ip ?? 'unknown'),
+      String(req.headers['user-agent'] ?? 'unknown').slice(0, 512),
+    ]
+  );
+}
+
+// Purpose-limitation gate: MUST pass before using user data for secondary purposes
+export async function assertPurposeConsent(
+  userId: string,
+  purpose: 'marketing_email' | 'ai_training'
+): Promise<boolean> {
+  const { rows } = await db.query(
+    `SELECT categories
+       FROM consent_records
+      WHERE user_id = $1
+      ORDER BY recorded_at DESC
+      LIMIT 1`,
+    [userId]
+  );
+  if (!rows[0]) return false;
+  return Boolean(rows[0].categories?.[purpose]);
+}
+```
+
+---
+
 ## 3. Verifiable Consent Audit Log (PostgreSQL + Node/TypeScript)
 
 ### Schema (Append-Only Ledger)
