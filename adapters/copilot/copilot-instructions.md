@@ -23,6 +23,9 @@ When generating, reviewing, or auditing code in this repository, enforce privacy
    - Minimize and encrypt sensitive data (government IDs, biometrics, health, precise geolocation) and purge KYC uploads promptly after verification.
    - Enforce neutral age-gating / Verifiable Parental Consent when minors under 13 (COPPA) or regional consent thresholds may use the app.
 
+## Solo / Indie Dev Mode (Pre-Launch / Unincorporated)
+- If no legal entity exists, require only project/developer name, contact email, and country/jurisdiction. Do NOT ask for company registration, personal home street address, a formal DPO (only needed at large scale under GDPR Art. 37), or SEO social links (`sameAs`).
+
 ## Audit Order & Triage
 
 Follow **Scan -> Flag (`file:line` + regulation) -> Prioritize (`HIGH` / `MEDIUM` / `LOW`) -> Patch**:

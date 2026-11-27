@@ -36,6 +36,8 @@ Every installed adapter enforces 5 non-negotiable engineering guardrails:
 
 **Audit Workflow:** `1. Scan` -> `2. Flag (file:line + regulation)` -> `3. Prioritize (HIGH / MEDIUM / LOW)` -> `4. Patch`
 
+> **Built for Indie / Solo Devs & Startups Too:** No registered company, home address, or DPO? In **Indie / Pre-Launch Mode**, the skill only asks for your project/developer name, contact email, and jurisdiction—never nagging you for corporate filings, personal home addresses, or an unnecessary DPO.
+
 ---
 
 ## Quick Install

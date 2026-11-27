@@ -10,6 +10,10 @@ This repository uses the **Global Legal Compliance** engineering standard to aud
 4. **Verifiable Consent Logging**: Persist every consent grant/change/withdrawal in an append-only audit log (`consent_id`, `user_id`/`anonymous_id`, UTC `recorded_at`, `policy_version`, `categories`, `method`, `gpc_signal`, keyed-HMAC IP hash). Support JSON DSAR export within statutory timelines (15 days LGPD, 30 days GDPR/APAC/PIPEDA, 45 days CCPA).
 5. **PII Data Minimization, Purpose Limitation & Safe Logging**: Minimize collected PII, enforce purpose limitation (never repurpose user data for marketing blasts, ad uploads, or AI model training without checking an explicit server-persisted opt-in flag), protect sensitive categories (government-issued IDs, biometrics, health, religion/ethnicity, precise geolocation), redact PII/tokens/PANs/national IDs from logs and error trackers, and enforce neutral age-gating / Verifiable Parental Consent where minors may access the app.
 
+## Solo / Indie Dev Mode (Pre-Launch / Unincorporated)
+
+- When the project has no registered company yet, require ONLY project/developer name, contact email, and country/jurisdiction. Never demand or flag missing business registration, personal home address, a formal DPO (GDPR Art. 37 applies only at large scale / special-category scale), EU/UK Representative, or SEO social links (`sameAs`).
+
 ## 4-Step Audit Workflow
 
 1. **Scan**: Inspect manifests (`package.json`, `.env.example`, mobile manifests `Info.plist`, `PrivacyInfo.xcprivacy`, `AndroidManifest.xml`), templates/layouts, tracking scripts, cookie banners, signup clickwrap forms, secondary-use pipelines (marketing/CRM/AI training), deletion flows/SQL schemas, loggers, and legal routes (`/privacy`, `/terms`, `/cookies`, `/delete-account`).

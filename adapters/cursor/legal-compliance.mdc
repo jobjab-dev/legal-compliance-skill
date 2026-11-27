@@ -30,6 +30,11 @@ Enforce privacy-by-design controls for **GDPR (EU/UK)**, **CCPA/CPRA & US State 
    - Redact emails, Bearer tokens, API keys, PANs, SSNs/tax IDs, and national ID numbers in `pino`/`winston`/`console`/Sentry logs.
    - Require neutral age-gating / Verifiable Parental Consent where minors below regional digital consent thresholds (`<13` COPPA, `13–16` GDPR/US states) can access the app.
 
+## Solo / Indie Dev Mode (Pre-Launch / Unincorporated)
+
+- When no company is registered yet, require ONLY `[PROJECT_OR_DEVELOPER_NAME]`, `[CONTACT_EMAIL]`, and `[COUNTRY_OR_JURISDICTION]`.
+- Do NOT require or flag missing business registration, personal home street address, a formal DPO (GDPR Art. 37 applies only to public bodies or large-scale monitoring/special-category processing), EU/UK Representative, or SEO social links (`sameAs`).
+
 ## 4-Step Audit Workflow
 
 1. **Scan**: Check `package.json`/`.env.example`, HTML/layout templates, analytics/cookie code, signup/onboarding forms & secondary-use pipelines (CRM, marketing emails, AI training), auth/deletion routes & SQL constraints, logger/Sentry setup, mobile manifests (`Info.plist`, `PrivacyInfo.xcprivacy`, `AndroidManifest.xml`), and `/privacy`, `/terms`, `/cookies`, `/delete-account`.

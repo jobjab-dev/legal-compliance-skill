@@ -3,7 +3,7 @@ name: legal-compliance
 description: Use when auditing a codebase for global web or mobile privacy compliance, reviewing pre-launch legal readiness, implementing analytics, cookie banners, consent logging, account deletion, PII logging, or generating privacy policies and terms for GDPR (EU/UK), CCPA/CPRA and US state privacy laws, LGPD, PIPEDA, APAC privacy laws (PDPA, APPI, DPDP), COPPA, and Apple App Store or Google Play Store rules.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Global Legal & Privacy Compliance Skill
@@ -33,6 +33,14 @@ Audit codebases and enforce privacy-by-design engineering controls across **GDPR
    - **Purpose Limitation**: User data collected for core service delivery MUST NOT be repurposed for marketing blasts, CRM/ad-audience uploads, or AI model training without verifying a separate, explicit, server-persisted consent flag.
    - Redact PII, auth tokens, payment PANs, tax IDs/SSNs, and government-issued national IDs from application logs, stdout, and error trackers (`Sentry`, `Datadog`, `Pino`, `Winston`).
    - Enforce neutral age-gating / Verifiable Parental Consent (VPC) whenever minors below regional digital consent thresholds (COPPA `<13`, GDPR/US states `13–16`, or applicable local age thresholds) can access the service.
+
+## Operator Stage Adaptation (Solo/Indie vs. Company)
+
+- **Indie / Solo Dev / Pre-Launch Mode (Default when no legal entity exists)**:
+  - Only require `[PROJECT_OR_DEVELOPER_NAME]`, `[CONTACT_EMAIL]` (e.g., dedicated support/Gmail alias), and `[COUNTRY_OR_JURISDICTION]`.
+  - Do **NOT** demand or flag missing business registration, personal home street address, a formal DPO (GDPR Art. 37 requires a DPO only for public authorities or large-scale systematic monitoring/special-category processing), an EU/UK Representative, or SEO social links (`sameAs`).
+  - Only add an informational note if the user plans to monetize on EU Apple App Store / Google Play (EU DSA trader disclosures may later require a business/PO Box mailing address).
+- **Registered Company / Scale Mode**: Include registered legal entity name, business mailing address, and DPO / Regional Representative fields where statutory thresholds apply.
 
 ## 4-Step Audit Workflow
 

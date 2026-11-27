@@ -45,6 +45,18 @@ Before filling `[PLACEHOLDER]` tags in the templates below, scan the repository 
 
 ---
 
+## 1B. Choose Operator Profile Before Generating
+
+Before filling templates, pick the profile matching the project's stage. **Never ask an individual/pre-launch developer to invent a company registration, appoint an unnecessary DPO, or expose their personal home street address:**
+
+- **Mode A — Indie / Solo Dev / Pre-Launch (Default when no company is registered)**:
+  - Use `[OPERATOR_OR_DEVELOPER_NAME]` (e.g., `Acme App (operated by Alex Dev)`), `[PRIVACY_EMAIL]` (a dedicated support/project email), and `[COUNTRY_OR_JURISDICTION]` (e.g., `Thailand`, `United States`).
+  - Omit Registered Business Address, DPO, and Regional Representative lines unless monetizing in EU app stores (where EU DSA trader disclosures may require a PO Box or business address).
+- **Mode B — Registered Company / Scale**:
+  - Use full legal entity name, official registered/mailing address, and DPO / Regional Representative (if crossing GDPR Art. 37 / Art. 27 thresholds).
+
+---
+
 ## 2. Privacy Policy Template
 
 ```markdown
@@ -53,13 +65,15 @@ Before filling `[PLACEHOLDER]` tags in the templates below, scan the repository 
 **Effective Date:** [EFFECTIVE_DATE]
 **Last Updated:** [LAST_UPDATED_DATE]
 
-[COMPANY_LEGAL_NAME] ("we", "us", or "our") operates [PRODUCT_OR_APP_NAME] (the "Service") at [WEBSITE_URL] and on [MOBILE_PLATFORMS]. This Privacy Policy explains how we collect, use, disclose, and protect personal data under applicable global privacy laws, including the EU/UK GDPR, US state privacy laws (such as the CCPA/CPRA), Brazil's LGPD, Canada's PIPEDA and Quebec Law 25, applicable APAC privacy frameworks, and COPPA.
+[OPERATOR_OR_COMPANY_NAME] ("we", "us", or "our") operates [PRODUCT_OR_APP_NAME] (the "Service") at [WEBSITE_URL] and on [MOBILE_PLATFORMS]. This Privacy Policy explains how we collect, use, disclose, and protect personal data under applicable global privacy laws, including the EU/UK GDPR, US state privacy laws (such as the CCPA/CPRA), Brazil's LGPD, Canada's PIPEDA and Quebec Law 25, applicable APAC privacy frameworks, and COPPA.
 
 ## 1. Data Controller & Contact Details
-- **Data Controller:** [COMPANY_LEGAL_NAME]
-- **Registered Address:** [COMPANY_PHYSICAL_ADDRESS]
-- **Privacy / DPO Contact Email:** [PRIVACY_EMAIL]
-- **Regional Representative (if applicable, e.g., EU/UK Art. 27):** [REGIONAL_REP_NAME_AND_CONTACT]
+- **Operator / Controller:** [OPERATOR_OR_COMPANY_NAME]
+- **Jurisdiction / Country:** [COUNTRY_OR_JURISDICTION]
+- **Privacy & Support Email:** [PRIVACY_EMAIL]
+<!-- Include the two lines below ONLY for Mode B (Registered Company / when legally required): -->
+- **Business Mailing Address (if registered):** [COMPANY_MAILING_OR_PO_BOX_ADDRESS]
+- **DPO / Regional Representative (if applicable):** [OPTIONAL_DPO_OR_REP_CONTACT]
 
 ## 2. Personal Data We Collect
 We collect only the minimum personal data needed to provide and secure the Service:
@@ -129,7 +143,7 @@ We will notify you of material updates via [NOTIFICATION_METHOD, e.g., email or 
 
 **Effective Date:** [EFFECTIVE_DATE]
 
-Welcome to [PRODUCT_OR_APP_NAME], operated by [COMPANY_LEGAL_NAME] ("we", "us"). By accessing or using [WEBSITE_URL] or our mobile applications (the "Service"), you agree to these Terms.
+Welcome to [PRODUCT_OR_APP_NAME], operated by [OPERATOR_OR_COMPANY_NAME] ("we", "us"). By accessing or using [WEBSITE_URL] or our mobile applications (the "Service"), you agree to these Terms.
 
 ## 1. Eligibility & Accounts
 - You must be at least [MINIMUM_AGE, e.g., 18, or 13+ with parent/guardian consent] to use the Service.
@@ -172,7 +186,7 @@ You agree not to:
 
 **Last Updated:** [LAST_UPDATED_DATE]
 
-This Cookie Policy explains how [COMPANY_LEGAL_NAME] uses cookies, local storage, and similar SDK technologies on [PRODUCT_OR_APP_NAME] ([WEBSITE_URL]).
+This Cookie Policy explains how [OPERATOR_OR_COMPANY_NAME] uses cookies, local storage, and similar SDK technologies on [PRODUCT_OR_APP_NAME] ([WEBSITE_URL]).
 
 ## 1. How We Obtain Consent
 Non-essential cookies and tracking pixels are **blocked by default**. They load only after you explicitly click "Accept All" or enable specific categories in **Cookie & Privacy Settings**. We automatically honor **Global Privacy Control (GPC)** browser signals as an opt-out of marketing/sharing technologies.
